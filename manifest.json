@@ -1,0 +1,17 @@
+{
+  "name": "Anotador de Dominó",
+  "short_name": "Dominó",
+  "description": "Partidas, jugadores y parejas del grupo de dominó",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#3b2a1d",
+  "theme_color": "#3b2a1d",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

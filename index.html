@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dominó</title>
+<meta name="theme-color" content="#3b2a1d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dominó">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  html,body{margin:0;height:100%;background:#3b2a1d;overflow:hidden}
+  body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);box-sizing:border-box}
+  #app{display:block;width:100%;height:100%;border:0;background:#efe8da}
+  #carga{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;background:#3b2a1d;color:#f6efe2;font:600 18px/1.4 system-ui,-apple-system,sans-serif;text-align:center;padding:24px;transition:opacity .3s}
+  #carga img{width:96px;height:96px;border-radius:22px}
+  #carga a{color:#f6efe2;font-weight:400;font-size:15px;opacity:0;transition:opacity .3s}
+  #carga.lento a{opacity:.85}
+  #carga.listo{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="carga">
+  <img src="apple-touch-icon.png" alt="">
+  <div>Cargando el anotador…</div>
+  <a id="abrir" href="#">¿Tarda mucho? Toca aquí para abrirlo en el navegador</a>
+</div>
+<iframe id="app" title="Anotador de Dominó" allow="clipboard-write"></iframe>
+<script>
+  // ↓↓↓ Tu URL de Apps Script (la que termina en /exec) ↓↓↓
+  var APP_URL = 'https://script.google.com/macros/s/AKfycbzZBd1pGDLq1xmJ1Q7DaJpVZhZfOTFfgTWExtZUxdMB_r8pvKCkM2cEbtlTJLcQOLI8Fg/exec';
+
+  var f = document.getElementById('app'), c = document.getElementById('carga');
+  document.getElementById('abrir').href = APP_URL;
+  f.addEventListener('load', function () { c.classList.add('listo'); });
+  setTimeout(function () { c.classList.add('lento'); }, 8000);
+  f.src = APP_URL;
+</script>
+</body>
+</html>
