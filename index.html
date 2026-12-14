@@ -21,6 +21,11 @@
   #carga a{color:#f6efe2;font-weight:400;font-size:15px;opacity:0;transition:opacity .3s}
   #carga.lento a{opacity:.85}
   #carga.listo{opacity:0;pointer-events:none}
+  /* Aviso para volver a vertical (en iPhone no se puede bloquear el giro desde la web) */
+  #girar{position:fixed;inset:0;z-index:10;display:none;place-content:center;justify-items:center;gap:14px;background:#3b2a1d;color:#f6efe2;font:600 20px/1.35 system-ui,-apple-system,sans-serif;text-align:center;padding:24px}
+  #girar img{width:72px;height:72px;border-radius:18px;transform:rotate(-90deg)}
+  #girar small{font-weight:400;font-size:15px;opacity:.8;max-width:420px}
+  @media (orientation:landscape) and (max-height:500px){#girar{display:grid}}
 </style>
 </head>
 <body>
@@ -28,6 +33,11 @@
   <img src="apple-touch-icon.png" alt="">
   <div>Cargando el anotador…</div>
   <a id="abrir" href="#">¿Tarda mucho? Toca aquí para abrirlo en el navegador</a>
+</div>
+<div id="girar" role="alert">
+  <img src="apple-touch-icon.png" alt="">
+  <div>Pon el celular en vertical</div>
+  <small>El anotador funciona solo en vertical. En iPhone puedes activar el bloqueo de rotación en el Centro de control.</small>
 </div>
 <iframe id="app" title="Anotador de Dominó" allow="clipboard-write"></iframe>
 <script>
@@ -39,6 +49,26 @@
   f.addEventListener('load', function () { c.classList.add('listo'); });
   setTimeout(function () { c.classList.add('lento'); }, 8000);
   f.src = APP_URL;
+
+  // Pantalla siempre encendida mientras la app esté abierta
+  var lock = null;
+  function mantenerEncendida() {
+    if (!('wakeLock' in navigator) || document.visibilityState !== 'visible' || lock) return;
+    navigator.wakeLock.request('screen').then(function (l) {
+      lock = l;
+      lock.addEventListener('release', function () { lock = null; });
+    }).catch(function () {});
+  }
+  document.addEventListener('visibilitychange', mantenerEncendida);
+  window.addEventListener('pageshow', mantenerEncendida);
+  window.addEventListener('focus', mantenerEncendida);
+  window.addEventListener('blur', mantenerEncendida);        // al tocar dentro de la app
+  document.addEventListener('pointerdown', mantenerEncendida);
+  mantenerEncendida();
+  setInterval(mantenerEncendida, 30000);
+
+  // Fijar vertical donde el navegador lo permite (Android instalado como app)
+  try { screen.orientation && screen.orientation.lock && screen.orientation.lock('portrait').catch(function () {}); } catch (e) {}
 </script>
 </body>
 </html>
